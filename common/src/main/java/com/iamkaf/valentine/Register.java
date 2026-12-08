@@ -22,6 +22,11 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 *///?} else {
 import net.minecraft.world.level.block.ComposterBlock;
 //?}
+//? if >=26.4 {
+/*import com.iamkaf.valentine.item.custom.Love;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.dispenser.DispenseBehavior;
+*///?}
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -38,6 +43,10 @@ public final class Register {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS =
             DeferredRegister.create(Valentine.MOD_ID, Registries.MOB_EFFECT);
     public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(Valentine.MOD_ID, Registries.POTION);
+    //? if >=26.4 {
+    /*public static final DeferredRegister<MapCodec<? extends DispenseBehavior>> DISPENSE_BEHAVIOR_TYPES =
+            DeferredRegister.create(Valentine.MOD_ID, Registries.DISPENSE_BEHAVIOR_TYPE);
+    *///?}
 
     private static final Map<Supplier<? extends ItemLike>, Float> COMPOSTABLES = new LinkedHashMap<>();
 
@@ -121,5 +130,9 @@ public final class Register {
         DATA_COMPONENT_TYPES.register();
         MOB_EFFECTS.register();
         POTIONS.register();
+        //? if >=26.4 {
+        /*DISPENSE_BEHAVIOR_TYPES.register("love", () -> Love.HeartsDispenseBehavior.CODEC);
+        DISPENSE_BEHAVIOR_TYPES.register();
+        *///?}
     }
 }

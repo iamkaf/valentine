@@ -586,7 +586,11 @@ public final class Valentine {
         );
 
         public static Supplier<Item> LOVE =
+                //? if >=26.4 {
+                /*Register.item("love", () -> new Love(itemProperties("love").dispensed(Love.DISPENSE_BEHAVIOR)));
+                *///?} else {
                 Register.item("love", () -> new Love(itemProperties("love")));
+                //?}
 
         private static void init() {
 

@@ -14,7 +14,7 @@ teakit {
     background.set(true)
 }
 
-stonecutter active "26.1.2".let { multiloaderStonecutter.active(it) }
+stonecutter active "26.4".let { multiloaderStonecutter.active(it) }
 
 stonecutter parameters {
     replacements.string(eval(current.version, ">=1.21.11")) {

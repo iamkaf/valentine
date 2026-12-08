@@ -202,8 +202,11 @@ describe("Valentine world", () => {
   test("grass sometimes drops cotton candy seeds and village houses hold cookies", async (ctx) => {
     await prepare(ctx);
 
+    // Mine the grass with a tool: from 26.4 the bare table fails validation without one and drops nothing.
+    await ctx.commands.assert("/setblock 0 79 0 minecraft:grass_block");
+    await ctx.commands.assert("/setblock 0 80 0 minecraft:short_grass");
     for (let batch = 0; batch < 10; batch++) {
-      await ctx.commands.batch(Array.from({ length: 100 }, () => "/loot spawn 0 82 0 loot minecraft:blocks/short_grass"));
+      await ctx.commands.batch(Array.from({ length: 100 }, () => "/loot spawn 0 82 0 mine 0 80 0 minecraft:stick"));
     }
     const grass = await drops(ctx, { x: 0, y: 82, z: 0 });
     expect(grass["kafvalentine:cotton_candy_seeds"]).toBeGreaterThanOrEqual(1);
@@ -290,6 +293,7 @@ describe("Valentine world", () => {
       await ctx.player.fake.remove("Buddy");
     }
   });
+
 });
 
 /** Item entities within a few blocks of `pos`, as a map of item id to total count. */

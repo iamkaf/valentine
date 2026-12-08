@@ -1,5 +1,6 @@
 package com.iamkaf.valentine.events;
 
+import com.iamkaf.amber.api.functions.v1.MathFunctions;
 import com.iamkaf.valentine.Valentine;
 import com.mojang.logging.LogUtils;
 import it.unimi.dsi.fastutil.ints.IntList;
@@ -13,7 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -131,7 +131,7 @@ public class OnCookieEaten {
             for (int i = 0; i < 16; i++) {
                 double d = livingEntity.getX() + (livingEntity.getRandom().nextDouble() - 0.5) * 16.0;
                 double e =
-                        Mth.clamp(livingEntity.getY() + (double) (livingEntity.getRandom().nextInt(16) - 8),
+                        MathFunctions.clamp(livingEntity.getY() + (double) (livingEntity.getRandom().nextInt(16) - 8),
                                 //? if >=1.21.2 {
                                 (double) world.getMinY(),
                                 (double) (world.getMaxY() + ((ServerLevel) world).getLogicalHeight() - 1)
@@ -283,7 +283,11 @@ public class OnCookieEaten {
                     new Fireworks((byte) (isSpecial ? 2 : 0), List.of(new FireworkExplosion(
                             isSpecial ? FireworkExplosion.Shape.LARGE_BALL :
                                     FireworkExplosion.Shape.SMALL_BALL,
+                            //? if >=26.4 {
+                            /*IntList.of(FireworkExplosion.defaultFireworkTint(dyeColor)),
+                            *///?} else {
                             IntList.of(dyeColor.getFireworkColor()),
+                            //?}
                             IntList.of(),
                             false,
                             false

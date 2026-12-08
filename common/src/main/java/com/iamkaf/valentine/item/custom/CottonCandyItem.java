@@ -53,7 +53,12 @@ public class CottonCandyItem extends Item {
                     colorfulCottonCandy
             ));
             context.getItemInHand().shrink(1);
+            //? if >=26.4 {
+            /*SoundEvents.HONEY_BLOCK.placeSound()
+                    .ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1f, 1f));
+            *///?} else {
             level.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 1f, 1f);
+            //?}
 
             if (level.getRandom().nextFloat() < 0.15) {
                 level.destroyBlock(pos, false, player);

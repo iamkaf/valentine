@@ -80,7 +80,8 @@ describe("Valentine", () => {
     await commands.assert("/clear @s #c:flowers 0");
 
     await commands.assert("/effect give @s kafvalentine:smitten 3 0 true");
-    await commandOutputContains(commands, "/effect clear @s kafvalentine:smitten", ["Removed effect"]);
+    // 26.4 words it "Removed 1 effect(s)" instead of "Removed effect".
+    await commandOutputContains(commands, "/effect clear @s kafvalentine:smitten", ["Removed"]);
   });
 
   test("places the custom blocks and validates crop block states", async (ctx) => {
