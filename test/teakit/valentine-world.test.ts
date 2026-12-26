@@ -290,7 +290,10 @@ describe("Valentine world", () => {
       } finally {
         await ctx.client.keyState(340, false);
       }
-      await expect(async () => (await drops(ctx, { x: 0.5, y: 80, z: 2.5 }))["kafvalentine:love"]).toEventuallyEqual(1, { timeout: "3s" });
+      // The Love pops out in a random direction, so the player may already have picked it up.
+      await expect(async () =>
+        (await drops(ctx, { x: 0.5, y: 80, z: 2.5 }))["kafvalentine:love"] === 1 || (await ctx.commands.run("/clear @s kafvalentine:love 0")).success,
+      ).toEventuallyEqual(true, { timeout: "3s" });
     } finally {
       await ctx.player.fake.remove("Buddy");
     }
