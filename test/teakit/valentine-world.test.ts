@@ -229,8 +229,10 @@ describe("Valentine world", () => {
     await ctx.commands.assert("/item replace block 4 80 4 container.3 with kafvalentine:aristea 1");
     await ctx.commands.assert("/item replace block 4 80 4 container.4 with minecraft:blaze_powder 1");
     await ctx.commands.assert("/tick sprint 420");
-    await ctx.runtime.wait(1000);
-    await ctx.commands.assert('/execute if items block 4 80 4 container.0 minecraft:potion[potion_contents={potion:"kafvalentine:smitten_potion"}]');
+    // How long the sprint takes depends on the machine, so wait for the potion itself.
+    await expect(async () =>
+      (await ctx.commands.run('/execute if items block 4 80 4 container.0 minecraft:potion[potion_contents={potion:"kafvalentine:smitten_potion"}]')).success,
+    ).toEventuallyEqual(true, { timeout: "30s", interval: 250 });
 
     await ctx.commands.assert('/item replace entity @s weapon.mainhand with minecraft:potion[potion_contents={potion:"kafvalentine:smitten_potion"}]');
     await ctx.player.holdUse(true);
@@ -288,7 +290,10 @@ describe("Valentine world", () => {
       } finally {
         await ctx.client.keyState(340, false);
       }
-      await expect(async () => (await drops(ctx, { x: 0.5, y: 80, z: 2.5 }))["kafvalentine:love"]).toEventuallyEqual(1, { timeout: "3s" });
+      // The Love pops out in a random direction, so the player may already have picked it up.
+      await expect(async () =>
+        (await drops(ctx, { x: 0.5, y: 80, z: 2.5 }))["kafvalentine:love"] === 1 || (await ctx.commands.run("/clear @s kafvalentine:love 0")).success,
+      ).toEventuallyEqual(true, { timeout: "3s" });
     } finally {
       await ctx.player.fake.remove("Buddy");
     }
