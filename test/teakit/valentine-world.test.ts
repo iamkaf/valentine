@@ -229,8 +229,10 @@ describe("Valentine world", () => {
     await ctx.commands.assert("/item replace block 4 80 4 container.3 with kafvalentine:aristea 1");
     await ctx.commands.assert("/item replace block 4 80 4 container.4 with minecraft:blaze_powder 1");
     await ctx.commands.assert("/tick sprint 420");
-    await ctx.runtime.wait(1000);
-    await ctx.commands.assert('/execute if items block 4 80 4 container.0 minecraft:potion[potion_contents={potion:"kafvalentine:smitten_potion"}]');
+    // How long the sprint takes depends on the machine, so wait for the potion itself.
+    await expect(async () =>
+      (await ctx.commands.run('/execute if items block 4 80 4 container.0 minecraft:potion[potion_contents={potion:"kafvalentine:smitten_potion"}]')).success,
+    ).toEventuallyEqual(true, { timeout: "30s", interval: 250 });
 
     await ctx.commands.assert('/item replace entity @s weapon.mainhand with minecraft:potion[potion_contents={potion:"kafvalentine:smitten_potion"}]');
     await ctx.player.holdUse(true);
